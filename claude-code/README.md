@@ -4,15 +4,7 @@ Run tasks on your own computers from this chat. Pair a Windows, macOS or Linux m
 
 ## Set up
 
-1. On each computer you want to reach, run on Windows:
-
-   ```
-   npx --registry=https://gitlab.com/api/v4/projects/88458751/packages/npm/ local-commander-agent@latest
-   ```
-
-   On macOS or Linux, copy the command for your platform from step 1 at https://localcmd.app/#how-it-works.
-
-   and approve the pairing in the browser that opens. Choose full access to your user account or only the folders you pick.
+1. Pair each computer you want to reach by following step 1 at https://localcmd.app/#how-it-works, and approve the pairing in your browser. Choose full access to your user account or only the folders you pick. This plugin installs nothing on that computer; it only connects Claude Code to `https://localcmd.app/mcp`.
 
 2. Install this plugin in Claude Code:
 
