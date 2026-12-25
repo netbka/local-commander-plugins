@@ -1,7 +1,7 @@
 {
   "name": "local-commander-direct",
   "displayName": "Local Commander Direct",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Let Claude work on this computer through the Local Commander agent installed on it: files, Git, commands, interactive programs, Office files and local services, within the access you approved, with no cloud round trip per call.",
   "author": {
     "name": "Peter Mamrukov",
