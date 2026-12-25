@@ -113,8 +113,14 @@ else {
   const env = runtime.replaceEnv ? { ...runtime.env } : { ...process.env, ...runtime.env };
   // The agent must not inherit loader options from the host app.
   delete env.NODE_OPTIONS; delete env.NODE_PATH; delete env.LC_INSTALL_CODE; delete env.ELECTRON_RUN_AS_NODE;
-  const child = spawn(runtime.node, [runtime.agent, "mcp"], { stdio: "inherit", windowsHide: true, env });
-  child.once("error", () => { process.stderr.write("Local Commander: AGENT_START_FAILED\n"); process.exitCode = 1; });
-  child.once("exit", code => { process.exitCode = code === null ? 1 : code; });
+  // Pipes, not inherited handles: Claude Desktop runs extensions in an Electron UtilityProcess with its built-in Node,
+  // where this process's stdin/stdout are streams the host serves, not file handles a child could inherit.
+  const child = spawn(runtime.node, [runtime.agent, "mcp"], { stdio: ["pipe", "pipe", "pipe"], windowsHide: true, env });
+  child.stdin.on("error", () => {});
+  process.stdin.pipe(child.stdin);
+  child.stdout.pipe(process.stdout);
+  child.stderr.pipe(process.stderr);
+  child.once("error", () => { process.stderr.write("Local Commander: AGENT_START_FAILED\n"); process.exit(1); });
+  child.once("close", code => { process.exit(code === null ? 1 : code); });
   for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => { try { child.kill(); } catch {} });
 }
